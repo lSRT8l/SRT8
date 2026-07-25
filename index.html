@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRT8 LOUNGE | صالة الألعاب والترفيه</title>
+    <!-- خط Readex Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #030408;
+            --card-bg: rgba(13, 16, 31, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --cyan-glow: #00f0ff;
+            --purple-glow: #7000ff;
+            --pink-glow: #ff007f;
+            --text-main: #f0f3fc;
+            --text-sub: #9499b7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Readex Pro', sans-serif;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* خلفية الأورورا المتوهجة */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -3;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-blob {
+            position: absolute;
+            filter: blur(120px);
+            opacity: 0.28;
+            border-radius: 50%;
+            animation: floatGlow 18s ease-in-out infinite alternate;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 55vw; height: 55vw; background: var(--cyan-glow); }
+        .blob-2 { bottom: -15%; right: -10%; width: 60vw; height: 60vw; background: var(--purple-glow); animation-delay: -6s; }
+        .blob-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: var(--pink-glow); opacity: 0.15; animation-delay: -12s; }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(80px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, 80px) scale(0.95); }
+        }
+
+        /* شبكة ألعاب ثلاثية الأبعاد */
+        .cyber-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -3;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        /* ========================================================
+           تصميم مجسمات الـ 3D الحقيقية بالخلفية (CSS Pure 3D Shapes)
+           ======================================================== */
+        .scene-3d {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            perspective: 1200px;
+            overflow: hidden;
+        }
+
+        .object-3d-wrapper {
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotate3D 16s infinite ease-in-out alternate;
+        }
+
+        /* 1. مجسم كرة البلياردو رقم 8 الثلاثي الأبعاد */
+        .billiard-ball-3d {
+            top: 55%; left: 5%;
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #444, #111 60%, #000 90%);
+            box-shadow: 
+                inset -10px -10px 20px rgba(0, 0, 0, 0.9),
+                inset 10px 10px 20px rgba(255, 255, 255, 0.4),
+                0 20px 35px rgba(0, 0, 0, 0.8),
+                0 0 25px rgba(0, 240, 255, 0.2);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .billiard-ball-3d .circle-white {
+            width: 58px; height: 58px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #000; font-weight: 900; font-size: 1.8rem;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* 2. مجسم يد البلايستيشن 3D */
+        .controller-3d {
+            top: 12%; left: 6%;
+            width: 220px; height: 120px;
+            background: rgba(15, 20, 38, 0.85);
+            border: 2px solid var(--cyan-glow);
+            border-radius: 40px 40px 25px 25px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.3);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px; backdrop-filter: blur(5px);
+        }
+
+        .controller-3d .d-pad {
+            width: 40px; height: 40px; position: relative;
+            background: var(--cyan-glow); clip-path: polygon(33% 0%, 67% 0%, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0% 67%, 0% 33%, 33% 33%);
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .controller-3d .action-btns {
+            width: 45px; height: 45px; position: relative;
+        }
+
+        .controller-3d .btn-dot {
+            position: absolute; width: 12px; height: 12px; border-radius: 50%;
+            background: var(--pink-glow); box-shadow: 0 0 8px var(--pink-glow);
+        }
+
+        .btn-dot.top { top: 0; left: 16px; background: #00ff88; box-shadow: 0 0 8px #00ff88; }
+        .btn-dot.bottom { bottom: 0; left: 16px; background: var(--cyan-glow); box-shadow: 0 0 8px var(--cyan-glow); }
+        .btn-dot.left { top: 16px; left: 0; background: #ffaa00; box-shadow: 0 0 8px #ffaa00; }
+        .btn-dot.right { top: 16px; right: 0; }
+
+        .controller-3d .thumbsticks {
+            display: flex; gap: 15px; position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+        }
+
+        .controller-3d .stick {
+            width: 28px; height: 28px; border-radius: 50%; background: #222;
+            border: 2px solid var(--purple-glow); box-shadow: 0 0 10px var(--purple-glow);
+        }
+
+        /* 3. مجسم شاشة وكمبيوتر الـ PC Gaming 3D */
+        .pc-setup-3d {
+            top: 18%; right: 5%;
+            display: flex; gap: 15px; align-items: flex-end;
+        }
+
+        .pc-monitor {
+            width: 210px; height: 130px;
+            background: rgba(8, 10, 20, 0.9);
+            border: 3px solid var(--purple-glow);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(112, 0, 255, 0.4);
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .pc-monitor::after {
+            content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+            width: 50px; height: 18px; background: var(--purple-glow); clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+
+        .pc-screen-content {
+            width: 90%; height: 85%; background: linear-gradient(45deg, #00f0ff15, #ff007f15);
+            border: 1px dashed rgba(255,255,255,0.2); border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--cyan-glow); font-size: 1.8rem;
+        }
+
+        .pc-case {
+            width: 70px; height: 150px;
+            background: linear-gradient(180deg, #151828, #080a12);
+            border: 2px solid var(--pink-glow);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.3);
+            padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .pc-fan {
+            width: 45px; height: 45px; border-radius: 50%; border: 2px dashed var(--cyan-glow);
+            margin: 0 auto; animation: spinFan 4s linear infinite;
+        }
+
+        @keyframes spinFan { 100% { transform: rotate(360deg); } }
+
+        /* أنيميشن حركة الـ 3D العائمة في الفضاء */
+        @keyframes rotate3D {
+            0% {
+                transform: translateY(0px) rotateX(10deg) rotateY(-15deg) rotateZ(-5deg) scale(1);
+            }
+            50% {
+                transform: translateY(-35px) rotateX(-15deg) rotateY(20deg) rotateZ(8deg) scale(1.06);
+            }
+            100% {
+                transform: translateY(20px) rotateX(12deg) rotateY(-10deg) rotateZ(-8deg) scale(0.96);
+            }
+        }
+
+        /* خلفية الجزيئات التفاعلية */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        /* مؤشر الماوس */
+        .cursor-dot {
+            width: 8px; height: 8px; background-color: var(--cyan-glow);
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; pointer-events: none; z-index: 9999;
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .cursor-outline {
+            width: 36px; height: 36px; border: 2px solid rgba(0, 240, 255, 0.5);
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; pointer-events: none; z-index: 9998;
+            transition: width 0.2s, height 0.2s;
+        }
+
+        /* Navbar */
+        .nav-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 40px; background: rgba(3, 4, 8, 0.8);
+            backdrop-filter: blur(16px); border-bottom: 1px solid var(--card-border);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: #fff; font-weight: 700; font-size: 1.1rem;
+        }
+
+        .nav-links a {
+            color: var(--text-sub); text-decoration: none;
+            margin-right: 25px; font-size: 0.95rem; transition: all 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--cyan-glow); text-shadow: 0 0 10px var(--cyan-glow); }
+
+        /* الهيدر والشعار */
+        header {
+            text-align: center; padding: 40px 20px 20px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .logo-container {
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(112, 0, 255, 0.25));
+            border: 2px solid var(--cyan-glow); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px; overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.35);
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        .logo-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(112, 0, 255, 0.6); }
+        }
+
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0, 255, 136, 0.08); border: 1px solid rgba(0, 255, 136, 0.25);
+            padding: 6px 16px; border-radius: 20px; font-size: 0.82rem; color: #00ff88;
+            margin-bottom: 12px;
+        }
+
+        .status-dot {
+            width: 8px; height: 8px; background-color: #00ff88;
+            border-radius: 50%; box-shadow: 0 0 10px #00ff88;
+        }
+
+        .brand-title {
+            font-size: 3rem; font-weight: 700; letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffffff, var(--cyan-glow), var(--purple-glow));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.2); margin-bottom: 8px;
+        }
+
+        .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
+
+        .section-title {
+            text-align: center; font-size: 1.6rem; font-weight: 600;
+            margin-bottom: 35px; color: var(--text-main);
+        }
+
+        /* شبكة الكروت المطوّرة */
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px; margin-bottom: 65px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px; padding: 35px 25px;
+            text-align: center; position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
+            opacity: 0; transition: opacity 0.4s;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 240, 255, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 240, 255, 0.15);
+        }
+
+        .glass-card:hover::before { opacity: 1; }
+
+        .card-icon-wrapper {
+            width: 70px; height: 70px; margin: 0 auto 20px;
+            background: rgba(0, 240, 255, 0.05); border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.4s;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--cyan-glow);
+            transition: transform 0.4s;
+        }
+
+        .glass-card:hover .card-icon-wrapper {
+            background: rgba(0, 240, 255, 0.15);
+            border-color: var(--cyan-glow);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .glass-card:hover .card-icon { transform: scale(1.15); }
+
+        .card-title { font-size: 1.3rem; margin-bottom: 10px; color: #fff; }
+
+        .card-desc {
+            color: var(--text-sub); font-size: 0.88rem; line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            padding: 9px 20px; background: transparent;
+            border: 1px solid var(--cyan-glow); border-radius: 10px;
+            color: var(--cyan-glow); font-size: 0.85rem; font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .glass-card:hover .card-btn {
+            background: var(--cyan-glow); color: #000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        /* قسم نموذج الحجز */
+        .booking-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            border-radius: 28px; padding: 40px;
+            max-width: 580px; margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .booking-section::after {
+            content: ''; position: absolute;
+            top: -1px; left: 10%; right: 10%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pink-glow), transparent);
+        }
+
+        .form-group { margin-bottom: 22px; text-align: right; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.88rem; color: var(--text-sub); }
+
+        .form-control {
+            width: 100%; padding: 14px 18px; background: rgba(3, 4, 8, 0.8);
+            border: 1px solid var(--card-border); border-radius: 12px; color: #fff;
+            font-size: 0.95rem; outline: none; transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--cyan-glow);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Custom Dropdown */
+        .custom-dropdown { position: relative; user-select: none; }
+        .dropdown-selected {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(3, 4, 8, 0.8); border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 14px 18px; color: var(--text-main);
+        }
+        .custom-dropdown.active .dropdown-selected { border-color: var(--cyan-glow); }
+        .dropdown-options {
+            position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+            background: #0a0c18; border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 14px; backdrop-filter: blur(25px); opacity: 0;
+            visibility: hidden; transition: all 0.3s; z-index: 100; overflow: hidden;
+        }
+        .custom-dropdown.active .dropdown-options { opacity: 1; visibility: visible; }
+        .option-item { padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+        .option-item:hover { background: rgba(0, 240, 255, 0.15); color: var(--cyan-glow); }
+
+        .btn-neon {
+            width: 100%; padding: 16px; border: none; border-radius: 14px;
+            background: linear-gradient(135deg, var(--cyan-glow), var(--purple-glow));
+            color: #fff; font-size: 1rem; font-weight: 600; margin-top: 10px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.45);
+        }
+
+        .social-links { display: flex; justify-content: center; gap: 18px; margin-top: 45px; }
+        .social-btn {
+            width: 48px; height: 48px; border-radius: 50%; background: var(--card-bg);
+            border: 1px solid var(--card-border); display: flex; align-items: center;
+            justify-content: center; color: var(--text-main); text-decoration: none;
+            font-size: 1.1rem; transition: all 0.3s;
+        }
+        .social-btn:hover { border-color: var(--cyan-glow); color: var(--cyan-glow); box-shadow: 0 0 18px rgba(0, 240, 255, 0.35); }
+
+        @media (max-width: 768px) {
+            * { cursor: auto !important; }
+            .cursor-dot, .cursor-outline { display: none; }
+            .brand-title { font-size: 2.2rem; }
+            .nav-bar { padding: 15px 20px; }
+            .booking-section { padding: 25px; }
+            .scene-3d { display: none; } /* إخفاء في الموبايل لتسريع الأداء */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفيات النيون والشبكة -->
+    <div class="aurora-bg">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+    </div>
+    <div class="cyber-grid"></div>
+
+    <!-- مشهد الأشكال والقطع الـ 3D الحقيقية بالخلفية -->
+    <div class="scene-3d">
+        <!-- 1. كرة بلياردو 3D -->
+        <div class="object-3d-wrapper billiard-ball-3d">
+            <div class="circle-white">8</div>
+        </div>
+
+        <!-- 2. يد تحكم بلايستيشن 3D -->
+        <div class="object-3d-wrapper controller-3d" style="animation-delay: -3s;">
+            <div class="d-pad"></div>
+            <div class="thumbsticks">
+                <div class="stick"></div>
+                <div class="stick"></div>
+            </div>
+            <div class="action-btns">
+                <div class="btn-dot top"></div>
+                <div class="btn-dot bottom"></div>
+                <div class="btn-dot left"></div>
+                <div class="btn-dot right"></div>
+            </div>
+        </div>
+
+        <!-- 3. كمبيوتر وشاشة بي سي PC Gaming 3D -->
+        <div class="object-3d-wrapper pc-setup-3d" style="animation-delay: -7s;">
+            <div class="pc-monitor">
+                <div class="pc-screen-content">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+            </div>
+            <div class="pc-case">
+                <div class="pc-fan"></div>
+                <div class="pc-fan" style="animation-delay: -1s;"></div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+
+    <header>
+        
+        <div class="logo-container">
+            <img src="sddd.png" alt="SRT8 Lounge Logo">
+        </div>
+        <div class="status-badge">
+            <span class="status-dot"></span> متاح للحجز الآن
+        </div>
+        <h1 class="brand-title">SRT8 LOUNGE</h1>
+        <p style="color: var(--text-sub);">عالم من الإثارة والتحدي بأعلى المواصفات</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">اختر لعبتك : </h2>
+        
+        <div class="cards-grid">
+            <div class="glass-card" onclick="selectSection('بلايستيشن ')">
+                <div class="card-icon-wrapper">
+                    <i class="fa-solid fa-gamepad card-icon"></i>
+                </div>
+                <h3 class="card-title">بلايستيشن </h3>
+                <p class="card-desc">  شاشات ضخمة وأحدث ألعاب التحدي والإثارة.</p>
+                <button class="card-btn">اختر هذا القسم</button>
+            </div>
+
+            <div class="glass-card" onclick="selectSection('طاولات بلياردو')">
+                <div class="card-icon-wrapper">
+                    <i class="fa-solid fa-circle-dot card-icon"></i>
+                </div>
+                <h3 class="card-title">طاولات بلياردو</h3>
+                <p class="card-desc">طاولات إحترافية بمواصفات عالية وإضاءة هادئة لتجربة مثالية.</p>
+                <button class="card-btn">اختر هذا القسم</button>
+            </div>
+
+            <div class="glass-card" onclick="selectSection('PC Gaming ')">
+                <div class="card-icon-wrapper">
+                    <i class="fa-solid fa-desktop card-icon"></i>
+                </div>
+                <h3 class="card-title">PC Gaming </h3>
+                <p class="card-desc">أجهزة كمبيوتر خارقة بمعالجات وكروت شاشة حديثة وألعاب الأونلاين.</p>
+                <button class="card-btn">اختر هذا القسم</button>
+            </div>
+        </div>
+
+        <!-- نموذج الحجز -->
+        <div class="booking-section" id="bookingFormSection">
+            <h2 style="text-align: center; margin-bottom: 25px;">حجز جلسة لعب</h2>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>الاسم الكريم</label>
+                    <input type="text" class="form-control" placeholder="أدخل اسمك..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>قسم اللعب</label>
+                    <div class="custom-dropdown" id="gameDropdown">
+                        <input type="hidden" id="selectedCategory" value="بلايستيشن ">
+                        <div class="dropdown-selected">
+                            <span id="selectedText"><i class="fa-solid fa-gamepad" style="color:var(--cyan-glow); margin-left:8px;"></i> بلايستيشن </span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-options">
+                            <div class="option-item" data-value="بلايستيشن ">
+                                <i class="fa-solid fa-gamepad" style="color:var(--cyan-glow);"></i>
+                                <span>بلايستيشن </span>
+                            </div>
+                            <div class="option-item" data-value="طاولات بلياردو">
+                                <i class="fa-solid fa-circle-dot" style="color:var(--cyan-glow);"></i>
+                                <span>طاولات بلياردو</span>
+                            </div>
+                            <div class="option-item" data-value="PC Gaming ">
+                                <i class="fa-solid fa-desktop" style="color:var(--cyan-glow);"></i>
+                                <span>PC Gaming </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>عدد الساعات</label>
+                    <input type="number" id="hoursInput" class="form-control" min="1" max="12" value="2" required>
+                </div>
+
+                <button type="submit" class="btn-neon">
+                    <i class="fa-brands fa-whatsapp"></i> تأكيد الحجز عبر واتساب
+                </button>
+            </form>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/1JagMcb5mx/?mibextid=wwXIfr" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/srt8_game?igsh=YzhuMGluNHNoanBm&utm_source=qr" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="tel:+96399607610" class="social-btn"><i class="fa-solid fa-phone"></i></a>
+            <a href="https://wa.me/96399607610" class="social-btn" style="border-color:#00ff88; color:#00ff88;"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 30px; color: var(--text-sub); font-size: 0.85rem;">
+        <p>© 2026 SRT8 LOUNGE. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "962790000000";
+
+        function selectSection(name) {
+            const hiddenInput = document.getElementById('selectedCategory');
+            const selectedText = document.getElementById('selectedText');
+            hiddenInput.value = name;
+            selectedText.innerHTML = `<i class="fa-solid fa-gamepad" style="color:var(--cyan-glow); margin-left:8px;"></i> ${name}`;
+            document.getElementById('bookingFormSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const dropdown = document.getElementById('gameDropdown');
+        dropdown.querySelector('.dropdown-selected').addEventListener('click', () => dropdown.classList.toggle('active'));
+        
+        dropdown.querySelectorAll('.option-item').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const val = opt.getAttribute('data-value');
+                document.getElementById('selectedCategory').value = val;
+                document.getElementById('selectedText').innerHTML = opt.innerHTML;
+                dropdown.classList.remove('active');
+            });
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = this.querySelector('input[type="text"]').value;
+            const cat = document.getElementById('selectedCategory').value;
+            const hours = document.getElementById('hoursInput').value;
+
+            const msg = `🎮 *طلب حجز جديد - SRT8 LOUNGE* %0A%0A` +
+                        `👤 *الاسم:* ${encodeURIComponent(name)} %0A` +
+                        `🕹️ *القسم المطلوب:* ${encodeURIComponent(cat)} %0A` +
+                        `⏱️ *عدد الساعات:* ${hours} ساعة/ساعات %0A%0A` +
+                        `يرجى تأكيد الحجز وموعد الحضور.`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+        });
+
+        /* سكريبت خلفية الجزيئات التفاعلية */
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        const particles = Array.from({length: 45}, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.8,
+            vy: (Math.random() - 0.5) * 0.8,
+            r: Math.random() * 2 + 1
+        }));
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx; p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 240, 255, 0.7)';
+                ctx.fill();
+
+                if (mouse.x != null) {
+                    let dx = mouse.x - p.x;
+                    let dy = mouse.y - p.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${1 - distance / mouse.radius})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+            cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 300, fill: "forwards" });
+        });
+    </script>
+</body>
+</html>
